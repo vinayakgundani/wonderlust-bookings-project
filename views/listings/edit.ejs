@@ -1,0 +1,62 @@
+<% layout("layouts/boilerplate") %>
+
+    <body>
+        <div class="row">
+            <div class="col-8 offset-2"><br>
+                <form method="post" action="/lists/<%= list._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title:</label><br>
+                        <input type="text" class="form-control" name="title" value="<%= list.title %>" required>
+                        <div class="valid-feedback">
+                            Good title
+                        </div>
+                    </div>
+                    <label for="">Original Image :</label>
+                    <div class="mb-3">
+
+                        <img src="<%=originalimage%>" alt="">
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Upload New Image:</label><br>
+                        <input type="file" class="form-control" name="image">
+
+                    </div>
+
+                    <div class="mb-3 ">
+                        <label for="description" class="form-label">Description:</label><br>
+                        <textarea name="description" class="form-control" rows="12" cols="20" required><%= list.description %></textarea>
+                        <div class="invalid-feedback">
+                            Add valid description
+                        </div>
+                    </div>
+
+                    <div class="mb-3 ">
+                        <label for="location" class="form-label">Location:</label><br>
+                        <input type="text" class="form-control" name="location" value="<%=list.location %>" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-4">
+                            <label for="price" class="form-label">Price:</label><br>
+                            <input type="number" class="form-control" name="price" value="<%= list.price %>" required>
+                        </div>
+
+                        <div class="mb-3 col-8">
+                            <label for="country" class="form-label">Country:</label><br>
+                            <input type="text" class="form-control" name="country" value="<%= list.country %>" required>
+                            <div class="invalid-feedback">
+                                Please enter a valid country
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-dark">Edit</button>
+                    </div>
+                </form><br>
+            </div>
+        </div>
+
+
+    </body>
